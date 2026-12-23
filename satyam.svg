@@ -1,1 +1,45 @@
 
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+
+g = Image.open('Satyam_photo.jpg').convert('L')
+W = 170
+H = round(W * g.height / g.width * 6 / 10)
+
+# sirf background hatao, white shirt rehne do
+m = g.point(lambda v: 255 if v > 238 else 0)
+for p in [(0, 0), (g.width//2, 0), (g.width-1, 0), (0, g.height//2), (g.width-1, g.height//2)]:
+    if m.getpixel(p) == 255:
+        ImageDraw.floodfill(m, p, 128)
+bg = m.point(lambda v: 255 if v == 128 else 0).resize((W, H))
+
+s = g.resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 160, 2))
+s = ImageEnhance.Contrast(s).enhance(1.2)
+RAMP = '!*&%$#@'
+
+def lvl(x, y):
+    if bg.getpixel((x, y)) > 127:
+        return None
+    v = s.getpixel((x, y))
+    return (50 + round(v/255*12)*17, RAMP[min(6, v*7//256)])
+
+out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*6} {H*10}" width="{W*6}" height="{H*10}">',
+       '<style>text{font:bold 10px monospace}.r{opacity:0;animation:a .1s forwards}@keyframes a{to{opacity:1}}</style>',
+       '<rect width="100%" height="100%" fill="#000"/>']
+
+for y in range(H):
+    t = ''
+    x = 0
+    while x < W:
+        v = lvl(x, y)
+        e = x + 1
+        while e < W and lvl(e, y) == v:
+            e += 1
+        if v is not None:
+            chars = v[1].replace('&', '&amp;') * (e-x)
+            t += f'<tspan x="{x*6}" textLength="{(e-x)*6}" fill="rgb({v[0]},{v[0]},{v[0]})">{chars}</tspan>'
+        x = e
+    if t:
+        out.append(f'<text class="r" y="{y*10+9}" style="animation-delay:{y*5/H:.2f}s">{t}</text>')
+
+out.append('</svg>')
+open('satyam.svg', 'w').write('\n'.join(out))
