@@ -1,5 +1,6 @@
 # 💫 About Me:
 # Satyam Vohra
+<img src="./satyam.svg" width="600" alt="Satyam Vohra # portrait">
 
 **Bachelor of Technology in Computer Science and Engineering (Honours in Cyber Security)**  
 Graphic Era Hill University | 2023–2027
