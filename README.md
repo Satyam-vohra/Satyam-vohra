@@ -1,5 +1,5 @@
 #  About Me:
-                    # Satyam Vohra
+# Satyam Vohra
 <p align="center">
   <img src="./satyam.svg" width="360" alt="Satyam ASCII art">
 </p>
