@@ -1,16 +1,25 @@
-#  About Me:
-# Satyam Vohra
-<p align="center">
-  <img src="./satyam.svg" width="360" alt="Satyam ASCII art">
+<div align="center">
+
+<h2>About Me</h2>
+
+<h1>Satyam Vohra</h1>
+
+<img src="./satyam.svg" width="360" alt="Satyam ASCII art">
+
+<p>
+  <b>Bachelor of Technology in Computer Science and Engineering (Honours in Cyber Security)</b><br>
+  Graphic Era Hill University | 2023–2027
 </p>
 
-**Bachelor of Technology in Computer Science and Engineering (Honours in Cyber Security)**  
-Graphic Era Hill University | 2023–2027
+<p>Interested in Cyber Security, Software Development and building secure, reliable digital solutions.</p>
 
-Interested in Cyber Security, Software Development and building secure, reliable digital solutions.
+<p><b>Academic Focus:</b> Cyber Security | Software Development | Open Source Contribution</p>
 
-**Academic Focus:** Cyber Security | Software Development | Open Source Contribution
+</div>
 
+<br>
+<br>
+<br>
 
 
 <p align="center">
